@@ -1,0 +1,9 @@
+{
+"name":"Class 10 Scientific Calculator",
+"short_name":"SciCalc",
+"start_url":"index.html",
+"display":"standalone",
+"background_color":"#111827",
+"theme_color":"#111827",
+"icons":[]
+}

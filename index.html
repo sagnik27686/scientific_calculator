@@ -1,0 +1,208 @@
+<!DOCTYPE html>
+
+<html>
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Class 10 Scientific Calculator</title>
+
+<link rel="manifest" href="manifest.json">
+
+<style>
+
+body{
+font-family: Arial;
+background:#111827;
+color:white;
+text-align:center;
+margin:0;
+}
+
+header{
+padding:10px;
+background:#1f2937;
+font-size:20px;
+}
+
+.container{
+max-width:420px;
+margin:auto;
+padding:10px;
+}
+
+#display{
+width:100%;
+height:60px;
+font-size:24px;
+margin-bottom:10px;
+text-align:right;
+padding:10px;
+border-radius:10px;
+border:none;
+}
+
+.grid{
+display:grid;
+grid-template-columns:repeat(5,1fr);
+gap:6px;
+}
+
+button{
+height:50px;
+font-size:16px;
+border:none;
+border-radius:8px;
+background:#374151;
+color:white;
+}
+
+button:hover{
+background:#4b5563;
+}
+
+.operator{background:#f59e0b;}
+.equal{background:#10b981;}
+.clear{background:#ef4444;}
+
+.history{
+background:#1f2937;
+margin-top:10px;
+padding:10px;
+border-radius:10px;
+max-height:120px;
+overflow:auto;
+font-size:14px;
+text-align:left;
+}
+
+canvas{
+background:white;
+margin-top:10px;
+border-radius:10px;
+}
+
+.switch{
+margin:10px;
+}
+
+</style>
+
+</head>
+
+<body>
+
+<header>Scientific Calculator – Class 10</header>
+
+<div class="container">
+
+<input id="display">
+
+<div class="switch">
+Mode:
+<button onclick="setDeg()">DEG</button>
+<button onclick="setRad()">RAD</button>
+</div>
+
+<div class="grid">
+
+<button onclick="insert('Math.sin(')">sin</button> <button onclick="insert('Math.cos(')">cos</button> <button onclick="insert('Math.tan(')">tan</button> <button onclick="insert('Math.sqrt(')">√</button> <button onclick="insert('Math.PI')">π</button>
+
+<button onclick="insert('Math.log10(')">log</button> <button onclick="insert('Math.log(')">ln</button> <button onclick="insert('(')">(</button> <button onclick="insert(')')">)</button> <button onclick="insert('**')">xʸ</button>
+
+<button onclick="insert('7')">7</button> <button onclick="insert('8')">8</button> <button onclick="insert('9')">9</button> <button onclick="insert('/')">÷</button> <button onclick="clearDisplay()" class="clear">C</button>
+
+<button onclick="insert('4')">4</button> <button onclick="insert('5')">5</button> <button onclick="insert('6')">6</button> <button onclick="insert('*')">×</button> <button onclick="sci()">SCI</button>
+
+<button onclick="insert('1')">1</button> <button onclick="insert('2')">2</button> <button onclick="insert('3')">3</button> <button onclick="insert('-')">−</button> <button onclick="plot()">GRAPH</button>
+
+<button onclick="insert('0')">0</button> <button onclick="insert('.')">.</button> <button onclick="insert('+')">+</button> <button onclick="calculate()" class="equal">=</button>
+
+</div>
+
+<canvas id="graph" width="380" height="200"></canvas>
+
+<div class="history" id="history"></div>
+
+</div>
+
+<script>
+
+let mode="deg"
+
+function insert(v){
+display.value+=v
+}
+
+function clearDisplay(){
+display.value=""
+}
+
+function setDeg(){mode="deg"}
+function setRad(){mode="rad"}
+
+function calculate(){
+
+try{
+
+let exp=display.value
+
+if(mode==="deg"){
+exp=exp.replace(/Math.sin\(/g,"Math.sin(Math.PI/180*")
+exp=exp.replace(/Math.cos\(/g,"Math.cos(Math.PI/180*")
+exp=exp.replace(/Math.tan\(/g,"Math.tan(Math.PI/180*")
+}
+
+let result=eval(exp)
+
+addHistory(display.value+" = "+result)
+
+display.value=result
+
+}catch{
+display.value="Error"
+}
+
+}
+
+function sci(){
+let n=parseFloat(display.value)
+display.value=n.toExponential()
+}
+
+function addHistory(text){
+let h=document.getElementById("history")
+h.innerHTML=text+"<br>"+h.innerHTML
+}
+
+function plot(){
+
+let canvas=document.getElementById("graph")
+let ctx=canvas.getContext("2d")
+
+ctx.clearRect(0,0,canvas.width,canvas.height)
+
+ctx.beginPath()
+
+for(let x=-10;x<10;x+=0.1){
+
+let y=eval(display.value.replace(/x/g,"("+x+")"))
+
+let px=(x+10)*19
+let py=100-y*10
+
+ctx.lineTo(px,py)
+
+}
+
+ctx.stroke()
+
+}
+
+if('serviceWorker' in navigator){
+navigator.serviceWorker.register('sw.js')
+}
+
+</script>
+
+</body>
+</html>
